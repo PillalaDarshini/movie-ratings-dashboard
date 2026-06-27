@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemetrics</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            🎬 CINEMETRICS
+        </div>
+
+        <div class="version">
+            ANALYSIS V2.4 • PYTHON 3.12
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>
+            Movie Ratings <br>
+            <span>Analysis</span>
+        </h1>
+
+        <p>
+            Statistical breakdown of IMDb ratings across curated films from 1972–2023.
+        </p>
+
+        <!-- Genre Buttons -->
+        <div class="genres">
+    <button class="genre-btn active" data-genre="all">ALL</button>
+    <button class="genre-btn" data-genre="drama">DRAMA</button>
+    <button class="genre-btn" data-genre="crime">CRIME</button>
+    <button class="genre-btn" data-genre="scifi">SCI-FI</button>
+    <button class="genre-btn" data-genre="thriller">THRILLER</button>
+    <button class="genre-btn" data-genre="action">ACTION</button>
+    <button class="genre-btn" data-genre="animation">ANIMATION</button>
+    <button class="genre-btn" data-genre="comedy">COMEDY</button>
+</div>
+
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards">
+
+        <div class="card">
+            <h3>FILMS ANALYZED</h3>
+            <h2>50</h2>
+            <p>IMDb Dataset</p>
+        </div>
+
+        <div class="card">
+            <h3>AVG RATING</h3>
+            <h2>8.17</h2>
+            <p>Out of 10</p>
+        </div>
+
+        <div class="card">
+            <h3>TOTAL VOTES</h3>
+            <h2>5.4M</h2>
+            <p>Cumulative Votes</p>
+        </div>
+
+        <div class="card">
+            <h3>TOP RATED</h3>
+            <h2>9.0</h2>
+            <p>The Dark Knight</p>
+        </div>
+
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts">
+
+        <!-- Left Chart -->
+        <div class="chart-box">
+            <h3>GENRE BREAKDOWN</h3>
+            <canvas id="genreChart"></canvas>
+        </div>
+
+        <!-- Right Chart -->
+        <div class="chart-box">
+
+            <div class="chart-header">
+
+                <h3>RATING DISTRIBUTION</h3>
+
+                <div class="chart-buttons">
+
+                    <button class="chart-btn active"
+                            onclick="showChart('distribution', event)">
+                        distribution
+                    </button>
+
+                    <button class="chart-btn"
+                            onclick="showChart('trend', event)">
+                        trends
+                    </button>
+
+                    <button class="chart-btn"
+                            onclick="showChart('scatter', event)">
+                        scatter
+                    </button>
+
+                </div>
+
+            </div>
+
+            <canvas id="ratingChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- MOVIE TABLE -->
+
+    <section class="movie-table">
+
+        <div class="table-header">
+            <h3>FILM INDEX - 50 ENTRIES</h3>
+            <span>click column to sort</span>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>TITLE</th>
+                    <th>GENRE</th>
+                    <th>DIRECTOR</th>
+                    <th>YEAR</th>
+                    <th>RUNTIME</th>
+                    <th>VOTES</th>
+                    <th>RATING</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>01</td>
+                    <td>The Shawshank Redemption</td>
+                    <td><span class="genre drama">Drama</span></td>
+                    <td>Frank Darabont</td>
+                    <td>1994</td>
+                    <td>142m</td>
+                    <td>2700K</td>
+                    <td>⭐⭐⭐⭐⭐ 9.3</td>
+                </tr>
+
+                <tr>
+                    <td>02</td>
+                    <td>The Godfather</td>
+                    <td><span class="genre crime">Crime</span></td>
+                    <td>Francis Ford Coppola</td>
+                    <td>1972</td>
+                    <td>175m</td>
+                    <td>1900K</td>
+                    <td>⭐⭐⭐⭐⭐ 9.2</td>
+                </tr>
+
+                <tr>
+                    <td>03</td>
+                    <td>The Dark Knight</td>
+                    <td><span class="genre action">Action</span></td>
+                    <td>Christopher Nolan</td>
+                    <td>2008</td>
+                    <td>152m</td>
+                    <td>2700K</td>
+                    <td>⭐⭐⭐⭐⭐ 9.0</td>
+                </tr>
+
+                <tr>
+                    <td>04</td>
+                    <td>Schindler's List</td>
+                    <td><span class="genre drama">Drama</span></td>
+                    <td>Steven Spielberg</td>
+                    <td>1993</td>
+                    <td>195m</td>
+                    <td>1400K</td>
+                    <td>⭐⭐⭐⭐⭐ 9.0</td>
+                </tr>
+
+                <tr>
+                    <td>05</td>
+                    <td>Pulp Fiction</td>
+                    <td><span class="genre crime">Crime</span></td>
+                    <td>Quentin Tarantino</td>
+                    <td>1994</td>
+                    <td>154m</td>
+                    <td>2100K</td>
+                    <td>⭐⭐⭐⭐⭐ 8.9</td>
+                </tr>
+
+                <tr>
+                    <td>06</td>
+                    <td>Oppenheimer</td>
+                    <td><span class="genre drama">Drama</span></td>
+                    <td>Christopher Nolan</td>
+                    <td>2023</td>
+                    <td>180m</td>
+                    <td>640K</td>
+                    <td>⭐⭐⭐⭐⭐ 8.9</td>
+                </tr>
+
+                <tr>
+                    <td>07</td>
+                    <td>Inception</td>
+                    <td><span class="genre scifi">Sci-Fi</span></td>
+                    <td>Christopher Nolan</td>
+                    <td>2010</td>
+                    <td>148m</td>
+                    <td>2400K</td>
+                    <td>⭐⭐⭐⭐⭐ 8.8</td>
+                </tr>
+
+                <tr>
+                    <td>08</td>
+                    <td>Forrest Gump</td>
+                    <td><span class="genre drama">Drama</span></td>
+                    <td>Robert Zemeckis</td>
+                    <td>1994</td>
+                    <td>142m</td>
+                    <td>2100K</td>
+                    <td>⭐⭐⭐⭐⭐ 8.8</td>
+                </tr>
+
+                <tr>
+                    <td>09</td>
+                    <td>Fight Club</td>
+                    <td><span class="genre drama">Drama</span></td>
+                    <td>David Fincher</td>
+                    <td>1999</td>
+                    <td>139m</td>
+                    <td>2200K</td>
+                    <td>⭐⭐⭐⭐⭐ 8.8</td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>Interstellar</td>
+                    <td><span class="genre scifi">Sci-Fi</span></td>
+                    <td>Christopher Nolan</td>
+                    <td>2014</td>
+                    <td>169m</td>
+                    <td>1800K</td>
+                    <td>⭐⭐⭐⭐⭐ 8.7</td>
+                </tr>
+                <tr>
+    <td>11</td>
+    <td>Goodfellas</td>
+    <td><span class="genre crime">Crime</span></td>
+    <td>Martin Scorsese</td>
+    <td>1990</td>
+    <td>146m</td>
+    <td>1200K</td>
+    <td>⭐⭐⭐⭐⭐ 8.7</td>
+</tr>
+
+<tr>
+    <td>12</td>
+    <td>The Matrix</td>
+    <td><span class="genre scifi">Sci-Fi</span></td>
+    <td>The Wachowskis</td>
+    <td>1999</td>
+    <td>136m</td>
+    <td>1900K</td>
+    <td>⭐⭐⭐⭐⭐ 8.7</td>
+</tr>
+
+<tr>
+    <td>13</td>
+    <td>Spider-Man: Across the Spider-Verse</td>
+    <td><span class="genre animation">Animation</span></td>
+    <td>Joaquim Dos Santos</td>
+    <td>2023</td>
+    <td>140m</td>
+    <td>430K</td>
+    <td>⭐⭐⭐⭐⭐ 8.7</td>
+</tr>
+
+<tr>
+    <td>14</td>
+    <td>Parasite</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>Bong Joon-ho</td>
+    <td>2019</td>
+    <td>132m</td>
+    <td>812K</td>
+    <td>⭐⭐⭐⭐⭐ 8.6</td>
+</tr>
+
+<tr>
+    <td>15</td>
+    <td>Spirited Away</td>
+    <td><span class="genre animation">Animation</span></td>
+    <td>Hayao Miyazaki</td>
+    <td>2001</td>
+    <td>125m</td>
+    <td>750K</td>
+    <td>⭐⭐⭐⭐⭐ 8.6</td>
+</tr>
+
+<tr>
+    <td>16</td>
+    <td>The Silence of the Lambs</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>Jonathan Demme</td>
+    <td>1991</td>
+    <td>118m</td>
+    <td>1400K</td>
+    <td>⭐⭐⭐⭐⭐ 8.6</td>
+</tr>
+
+<tr>
+    <td>17</td>
+    <td>Se7en</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>David Fincher</td>
+    <td>1995</td>
+    <td>127m</td>
+    <td>1600K</td>
+    <td>⭐⭐⭐⭐⭐ 8.6</td>
+</tr>
+
+<tr>
+    <td>18</td>
+    <td>City of God</td>
+    <td><span class="genre crime">Crime</span></td>
+    <td>Fernando Meirelles</td>
+    <td>2002</td>
+    <td>130m</td>
+    <td>790K</td>
+    <td>⭐⭐⭐⭐⭐ 8.6</td>
+</tr>
+
+<tr>
+    <td>19</td>
+    <td>Whiplash</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Damien Chazelle</td>
+    <td>2014</td>
+    <td>106m</td>
+    <td>820K</td>
+    <td>⭐⭐⭐⭐⭐ 8.5</td>
+</tr>
+
+<tr>
+    <td>20</td>
+    <td>Avengers: Endgame</td>
+    <td><span class="genre action">Action</span></td>
+    <td>Anthony Russo</td>
+    <td>2019</td>
+    <td>181m</td>
+    <td>1100K</td>
+    <td>⭐⭐⭐⭐☆ 8.4</td>
+</tr>
+
+<tr>
+    <td>21</td>
+    <td>Joker</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Todd Phillips</td>
+    <td>2019</td>
+    <td>122m</td>
+    <td>1100K</td>
+    <td>⭐⭐⭐⭐☆ 8.4</td>
+</tr>
+
+<tr>
+    <td>22</td>
+    <td>1917</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Sam Mendes</td>
+    <td>2019</td>
+    <td>119m</td>
+    <td>600K</td>
+    <td>⭐⭐⭐⭐☆ 8.3</td>
+</tr>
+
+<tr>
+    <td>23</td>
+    <td>Top Gun: Maverick</td>
+    <td><span class="genre action">Action</span></td>
+    <td>Joseph Kosinski</td>
+    <td>2022</td>
+    <td>130m</td>
+    <td>550K</td>
+    <td>⭐⭐⭐⭐☆ 8.3</td>
+</tr>
+<tr>
+    <td>36</td>
+    <td>Get Out</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>Jordan Peele</td>
+    <td>2017</td>
+    <td>104m</td>
+    <td>620K</td>
+    <td>⭐⭐⭐⭐☆ 7.7</td>
+</tr>
+
+<tr>
+    <td>37</td>
+    <td>Killers of the Flower Moon</td>
+    <td><span class="genre crime">Crime</span></td>
+    <td>Martin Scorsese</td>
+    <td>2023</td>
+    <td>206m</td>
+    <td>250K</td>
+    <td>⭐⭐⭐⭐☆ 7.7</td>
+</tr>
+
+<tr>
+    <td>38</td>
+    <td>Anatomy of a Fall</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>Justine Triet</td>
+    <td>2023</td>
+    <td>152m</td>
+    <td>120K</td>
+    <td>⭐⭐⭐⭐☆ 7.7</td>
+</tr>
+
+<tr>
+    <td>39</td>
+    <td>Mission: Impossible – Dead Reckoning</td>
+    <td><span class="genre action">Action</span></td>
+    <td>Christopher McQuarrie</td>
+    <td>2023</td>
+    <td>163m</td>
+    <td>220K</td>
+    <td>⭐⭐⭐⭐☆ 7.7</td>
+</tr>
+
+<tr>
+    <td>40</td>
+    <td>Once Upon a Time in Hollywood</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Quentin Tarantino</td>
+    <td>2019</td>
+    <td>161m</td>
+    <td>560K</td>
+    <td>⭐⭐⭐⭐☆ 7.6</td>
+</tr>
+
+<tr>
+    <td>41</td>
+    <td>Tár</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Todd Field</td>
+    <td>2022</td>
+    <td>158m</td>
+    <td>200K</td>
+    <td>⭐⭐⭐⭐☆ 7.5</td>
+</tr>
+
+<tr>
+    <td>42</td>
+    <td>American Fiction</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Cord Jefferson</td>
+    <td>2023</td>
+    <td>117m</td>
+    <td>110K</td>
+    <td>⭐⭐⭐⭐☆ 7.5</td>
+</tr>
+
+<tr>
+    <td>43</td>
+    <td>Moonlight</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Barry Jenkins</td>
+    <td>2016</td>
+    <td>111m</td>
+    <td>300K</td>
+    <td>⭐⭐⭐⭐☆ 7.4</td>
+</tr>
+
+<tr>
+    <td>44</td>
+    <td>Hereditary</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>Ari Aster</td>
+    <td>2018</td>
+    <td>127m</td>
+    <td>310K</td>
+    <td>⭐⭐⭐⭐☆ 7.3</td>
+</tr>
+
+<tr>
+    <td>45</td>
+    <td>The Zone of Interest</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Jonathan Glazer</td>
+    <td>2023</td>
+    <td>105m</td>
+    <td>90K</td>
+    <td>⭐⭐⭐⭐☆ 7.3</td>
+</tr>
+
+<tr>
+    <td>46</td>
+    <td>Midsommar</td>
+    <td><span class="genre thriller">Thriller</span></td>
+    <td>Ari Aster</td>
+    <td>2019</td>
+    <td>148m</td>
+    <td>250K</td>
+    <td>⭐⭐⭐⭐☆ 7.1</td>
+</tr>
+
+<tr>
+    <td>47</td>
+    <td>Barbie</td>
+    <td><span class="genre comedy">Comedy</span></td>
+    <td>Greta Gerwig</td>
+    <td>2023</td>
+    <td>114m</td>
+    <td>470K</td>
+    <td>⭐⭐⭐⭐☆ 7.0</td>
+</tr>
+
+<tr>
+    <td>48</td>
+    <td>The Power of the Dog</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Jane Campion</td>
+    <td>2021</td>
+    <td>126m</td>
+    <td>180K</td>
+    <td>⭐⭐⭐⭐☆ 6.9</td>
+</tr>
+
+<tr>
+    <td>49</td>
+    <td>May December</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Todd Haynes</td>
+    <td>2023</td>
+    <td>113m</td>
+    <td>80K</td>
+    <td>⭐⭐⭐⭐☆ 6.8</td>
+</tr>
+
+<tr>
+    <td>50</td>
+    <td>Maestro</td>
+    <td><span class="genre drama">Drama</span></td>
+    <td>Bradley Cooper</td>
+    <td>2023</td>
+    <td>129m</td>
+    <td>70K</td>
+    <td>⭐⭐⭐⭐☆ 6.7</td>
+</tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
